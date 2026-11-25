@@ -1,0 +1,72 @@
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/uri#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-RFC 3986 Phase 1 competency questions"@en ;
+    rdfs:comment "The spine imports gUFO and markup. A URI individual is an abstract individual. The grammar individual is a formal language. A URI typed as an object is inconsistent. A URI is disjoint from the grammar."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uri#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/uri#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uri#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/uri#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uri#cq-uri-is-abstract-individual> a cq:Question ;
+    cq:id "uri-is-abstract-individual" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { uri:sampleUri a gufo:AbstractIndividual }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uri#cq-grammar-is-formal-language> a cq:Question ;
+    cq:id "grammar-is-formal-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { uri:genericUriSyntax a markup:FormalLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uri#cq-uri-disjoint-from-syntax> a cq:Question ;
+    cq:id "uri-disjoint-from-syntax" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uri:URI ;
+    cq:right uri:UriSyntax .
+
+<https://hiltonroscoe.com/ns/gufo/uri#cq-uri-is-not-an-object> a cq:Question ;
+    cq:id "uri-is-not-an-object" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        uri:objectProbe a uri:URI , gufo:Object .
+        """ .

@@ -1,0 +1,59 @@
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uri#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uri#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-RFC 3986 spine examples"@en ;
+    rdfs:comment """
+        Phase 1 A-box. One URI individual, the grammar this publication defines,
+        and the cited publications. Citation individuals are markup:ReferencedPublication.
+        This module does not import a cited ontology.
+    """@en .
+
+uri:rfc3986 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "RFC 3986"@en ;
+    rdfs:comment "STD 66, January 2005. The host publication of the generic URI syntax. The modeled edition is this same document."@en ;
+    markup:defines uri:genericUriSyntax .
+
+uri:genericUriSyntax a uri:UriSyntax ;
+    rdfs:label "generic URI syntax"@en ;
+    rdfs:comment "The one rule-set RFC 3986 defines. An abstract individual of the URI syntax, and therefore a formal language."@en .
+
+uri:sampleUri a uri:URI ;
+    rdfs:label "sample URI"@en ;
+    rdfs:comment "An individual of uri:URI for the competency questions. An abstract identifier, not a resource and not the grammar."@en .
+
+uri:rfc2234 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2234"@en ;
+    rdfs:comment "Cited edition: ABNF, November 1997. No ontology models that edition. Not an import of https://hiltonroscoe.com/ns/gufo/abnf#, which tracks RFC 5234."@en .
+
+uri:rfc3629 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3629"@en ;
+    rdfs:comment "Cited edition: UTF-8, STD 63, November 2003. No ontology models that edition. Not an import of https://hiltonroscoe.com/ns/gufo/utf8#."@en .
+
+uri:ansiX34 a markup:ReferencedPublication ;
+    rdfs:label "ANSI X3.4-1986"@en ;
+    rdfs:comment "Cited edition: 7-bit ASCII, 1986. No local text and no ontology. Citation only."@en .
+
+uri:iso10646 a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 10646:2003"@en ;
+    rdfs:comment "Cited edition: December 2003. No local text. The character-code chart is not axiomatized here. Citation only."@en .
+
+uri:rfc2396 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2396"@en ;
+    rdfs:comment "Obsoleted edition: August 1998. Citation only. Not a second URI class."@en .
+
+uri:rfc2732 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2732"@en ;
+    rdfs:comment "Obsoleted edition: December 1999. Citation only. Not a second URI class."@en .
+
+uri:rfc1808 a markup:ReferencedPublication ;
+    rdfs:label "RFC 1808"@en ;
+    rdfs:comment "Obsoleted edition: June 1995. Citation only. Not a second URI class."@en .
+
+uri:rfc1738 a markup:ReferencedPublication ;
+    rdfs:label "RFC 1738"@en ;
+    rdfs:comment "Obsoleted edition: December 1994. Citation only. Not a second URI class."@en .
