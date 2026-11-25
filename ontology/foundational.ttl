@@ -1,0 +1,85 @@
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uri#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-RFC 3986 spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for RFC 3986, STD 66, January 2005.
+        The spine imports http://purl.org/nemo/gufo# and
+        https://hiltonroscoe.com/ns/gufo/markup# and no other ontology.
+        Those two imports are not reference-table rows.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+
+        Reference rows, before the axioms:
+
+        RFC 2234, November 1997, is the ABNF notation this specification uses.
+        No ontology models that edition. https://hiltonroscoe.com/ns/gufo/abnf#
+        tracks RFC 5234, a different edition. T4. Citation. This module does not
+        import that IRI and does not declare ABNF classes. The URI grammar is
+        the formal language of this ontology.
+
+        RFC 3629, November 2003 (STD 63), is the UTF-8 transformation cited for
+        character encoding. No ontology models that edition.
+        https://hiltonroscoe.com/ns/gufo/utf8# is not imported. This module does
+        not declare a UTF-8 class. T4. Citation.
+
+        ANSI X3.4-1986 and ISO/IEC 10646:2003 are cited and have no local text.
+        T4. Citation. This module does not declare character-code classes.
+
+        RFC 2396 (August 1998), RFC 2732 (December 1999), RFC 1808 (June 1995),
+        and RFC 1738 (December 1994) are the specifications this document
+        obsoletes. No ontology models them. T4. Citation. They are not imported.
+        They are not a second URI class.
+
+        uri:UriSyntax narrows markup:FormalLanguage. No owner axiom is false of
+        this class: a formal language is a rule-set, and this grammar is that
+        rule-set. Every instance of uri:UriSyntax is a markup:FormalLanguage.
+
+        uri:URI is the one identifier class. A URI is an abstract individual.
+        It is not the resource, not the publication, and not the grammar.
+        Later specifications import https://hiltonroscoe.com/ns/gufo/uri# and
+        use uri:URI. They do not declare a second URI class.
+
+        The algorithm that matches a character sequence to the grammar is
+        recorded. It is not a class. uri:specQuote is declared for local
+        fidelity checks and must stay unused. Clause numbers use
+        https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+        Definitions are original wording.
+    """@en .
+
+uri:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# The identifier. Not a quality, and not a Kind of gufo:Object.
+uri:URI a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uri:UriSyntax , markup:FormalLanguage , gufo:Object ;
+    rdfs:label "URI"@en ;
+    skos:definition "An identifier made of a character sequence that matches the generic URI syntax. It distinguishes one resource from other resources. The identifier is not the resource it distinguishes."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This is the one URI class. Later specifications import this ontology and use this class. They do not declare a second URI class. A URI is not the grammar and not an object."@en ;
+    cov:clauseNumber "1.1" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# Narrowing of markup:FormalLanguage. No owner axiom is false of this class.
+uri:UriSyntax a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "URI syntax"@en ;
+    skos:definition "The generic URI grammar: one rule-set for scheme, hierarchical part, query, and fragment. A different rule-set is a different individual. The publication that states the rules is an object."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. The grammar is a formal language. The character-level match against this grammar is recorded, not axiomatized."@en ;
+    cov:clauseNumber "A" .

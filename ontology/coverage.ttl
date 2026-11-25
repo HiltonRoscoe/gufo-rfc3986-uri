@@ -1,0 +1,24 @@
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uri#coverage> a owl:Ontology ;
+    dc:title "gUFO-RFC 3986 clause coverage"@en ;
+    rdfs:comment "One registry entry per Phase 1 leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uri:Coverage-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy uri:URI .
+
+uri:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ;
+    cov:status "encoded" ;
+    cov:addressedBy uri:UriSyntax .
+
+uri:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The procedure that matches a character sequence to the URI grammar, including the regular expression that splits a reference into its components, is a character-level recognition algorithm. OWL 2 DL cannot state that match."@en .

@@ -1,0 +1,24 @@
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uri#clauses> a owl:Ontology ;
+    dc:title "gUFO-RFC 3986 clause manifest"@en ;
+    rdfs:comment "Phase 1 leaves only. Numbers and headings. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Other sections of the pinned edition are not claimed in this phase."@en .
+
+uri:Clause-1-1 a cov:Clause ;
+    cov:clauseNumber "1.1" ; cov:clauseTitle "Overview of URIs"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "1.1 Overview of URIs"@en .
+
+uri:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ; cov:clauseTitle "Collected ABNF for URI"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "A Collected ABNF for URI"@en .
+
+uri:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ; cov:clauseTitle "Parsing a URI Reference with a Regular Expression"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "B Parsing a URI Reference with a Regular Expression"@en .

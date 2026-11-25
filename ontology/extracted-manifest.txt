@@ -1,0 +1,136 @@
+FILE references/rfc2234.txt
+SECTIONS
+1		INTRODUCTION
+2		RULE DEFINITION
+2.1	2	Rule Naming
+2.2	2	Rule Form
+2.3	2	Terminal Values
+2.4	2	External Encodings
+3		OPERATORS
+3.1	3	Concatenation                                  Rule1 Rule2
+3.2	3	Alternatives                               Rule1 / Rule2
+3.3	3	Incremental Alternatives                    Rule1 =/ Rule2
+3.4	3	Value Range Alternatives                           %c##-##
+3.5	3	Sequence Group                             (Rule1 Rule2)
+3.6	3	Variable Repetition                                *Rule
+3.7	3	Specific Repetition                                  nRule
+3.8	3	Optional Sequence                                   [RULE]
+3.9	3	; Comment
+3.10	3	Operator Precedence
+4		ABNF DEFINITION OF ABNF
+5		SECURITY CONSIDERATIONS
+6		APPENDIX A - CORE
+6.1	6	Core Rules
+6.2	6	Common Encoding
+7		ACKNOWLEDGMENTS
+8		REFERENCES
+9		CONTACT
+10		Full Copyright Statement
+PRODUCTIONS
+PROVISIONS
+FILE references/rfc3629.txt
+SECTIONS
+1		Introduction
+2		Notational conventions
+3		UTF-8 definition
+4		Syntax of UTF-8 Byte Sequences
+5		Versions of the standards
+6		Byte order mark (BOM)
+7		Examples
+8		MIME registration
+9		IANA Considerations
+10		Security Considerations
+11		Acknowledgements
+12		Changes from RFC 2279
+13		Normative References
+14		Informative References
+15		URIs
+16		Intellectual Property Statement
+17		Author's Address
+18		Full Copyright Statement
+PRODUCTIONS
+PROVISIONS
+2	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC2119].
+3	MUST	Implementations of the decoding algorithm above MUST protect against decoding invalid sequences.
+6	MUST	It is important to understand that the character U+FEFF appearing at any position other than the beginning of a stream MUST be interpreted with the semantics for the zero-width non-breaking space, and MUST NOT be interpreted as a signature.
+6	RECOMMENDED	It is therefore RECOMMENDED to avoid stripping an initial U+FEFF interpreted as a signature without a good reason, to ignore it instead of stripping it when appropriate (such as for display) and to strip it only when really necessary.
+6	MAY	U+FEFF in the first position of a stream MAY be interpreted as a zero-width non-breaking space, and is not always a signature.
+6	MAY	Protocol specifications MAY restrict usage of U+FEFF as a signature in order to reduce or eliminate the potential ill effects of this uncertainty.
+6	SHOULD	In the interest of striking a balance between the advantages (reduction of uncertainty) and drawbacks (loss of the signature function) of such restrictions, it is useful to distinguish a few cases: o A protocol SHOULD forbid use of U+FEFF as a signature for those textual protocol elements that the protocol mandates to be always UTF-8, the signature function being totally useless in those cases.
+6	SHOULD	o A protocol SHOULD also forbid use of U+FEFF as a signature for those textual protocol elements for which the protocol provides character encoding identification mechanisms, when it is expected that implementations of the protocol will be in a position to always use the mechanisms properly.
+6	SHOULD NOT	o A protocol SHOULD NOT forbid use of U+FEFF as a signature for those textual protocol elements for which the protocol does not provide character encoding identification mechanisms, when a ban would be unenforceable, or when it is expected that implementations of the protocol will not be in a position to always use the mechanisms properly.
+6	MUST	When a protocol forbids use of U+FEFF as a signature for a certain protocol element, then any initial U+FEFF in that protocol element MUST be interpreted as a "ZERO WIDTH NO-BREAK SPACE".
+6	SHOULD	When a protocol does NOT forbid use of U+FEFF as a signature for a certain protocol element, then implementations SHOULD be prepared to handle a signature in that element and react appropriately: using the signature to identify the character encoding as necessary and stripping or ignoring the signature as appropriate.
+12	MUST NOT	o Turned the note warning against decoding of invalid sequences into a normative MUST NOT.
+FILE references/rfc3986.txt
+SECTIONS
+1		Introduction
+1.1	1	Overview of URIs
+1.1.1	1.1	Generic Syntax
+1.1.2	1.1	Examples
+1.1.3	1.1	URI, URL, and URN
+1.2	1	Design Considerations
+1.2.1	1.2	Transcription
+1.2.2	1.2	Separating Identification from Interaction
+1.2.3	1.2	Hierarchical Identifiers
+1.3	1	Syntax Notation
+2		Characters
+2.1	2	Percent-Encoding
+2.2	2	Reserved Characters
+2.3	2	Unreserved Characters
+2.4	2	When to Encode or Decode
+2.5	2	Identifying Data
+3		Syntax Components
+3.1	3	Scheme
+3.2	3	Authority
+3.2.1	3.2	User Information
+3.2.2	3.2	Host
+3.2.3	3.2	Port
+3.3	3	Path
+3.4	3	Query
+3.5	3	Fragment
+4		Usage
+4.1	4	URI Reference
+4.2	4	Relative Reference
+4.3	4	Absolute URI
+4.4	4	Same-Document Reference
+4.5	4	Suffix Reference
+5		Reference Resolution
+5.1	5	Establishing a Base URI
+5.1.1	5.1	Base URI Embedded in Content
+5.1.2	5.1	Base URI from the Encapsulating Entity
+5.1.3	5.1	Base URI from the Retrieval URI
+5.1.4	5.1	Default Base URI
+5.2	5	Relative Resolution
+5.2.1	5.2	Pre-parse the Base URI
+5.2.2	5.2	Transform References
+5.2.3	5.2	Merge Paths
+5.2.4	5.2	Remove Dot Segments
+5.3	5	Component Recomposition
+5.4	5	Reference Resolution Examples
+5.4.1	5.4	Normal Examples
+5.4.2	5.4	Abnormal Examples
+6		Normalization and Comparison
+6.1	6	Equivalence
+6.2	6	Comparison Ladder
+6.2.1	6.2	Simple String Comparison
+6.2.2	6.2	Syntax-Based Normalization
+6.2.2.1	6.2.2	Case Normalization
+6.2.2.2	6.2.2	Percent-Encoding Normalization
+6.2.2.3	6.2.2	Path Segment Normalization
+6.2.3	6.2	Scheme-Based Normalization
+6.2.4	6.2	Protocol-Based Normalization
+7		Security Considerations
+7.1	7	Reliability and Consistency
+7.2	7	Malicious Construction
+7.3	7	Back-End Transcoding
+7.4	7	Rare IP Address Formats
+7.5	7	Sensitive Information
+7.6	7	Semantic Attacks
+8		IANA Considerations
+9		Acknowledgements
+10		References
+10.1	10	Normative References
+10.2	10	Informative References
+PRODUCTIONS
+PROVISIONS
