@@ -1,0 +1,6 @@
+{
+  "title": "gufo-rfc3986-uri",
+  "modules": {
+    "foundational": "foundational.ttl"
+  }
+}
